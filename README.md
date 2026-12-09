@@ -18,7 +18,7 @@ Upload these files and the `assets` directory to the root of your `username.gith
 
 - Edit `index.html` for the page content, `styles.css` for its appearance, and `script.js` for interactions.
 - Replace `assets/portrait.jpg` to update the profile photo.
-- Add a final CV at `assets/cv.pdf` to enable the download button automatically.
+- Replace `assets/cv.pdf` to update the downloadable CV. The download button is a regular HTML link and works without JavaScript.
 
 Research 标题和翻页栏在研究区域内固定于站点导航下方，离开该区域后退出。手机宽图保留可读尺寸，提供横向滑动提示，放大链接保留在图下方。
 

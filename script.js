@@ -1,18 +1,3 @@
-// Add your final PDF at assets/cv.pdf. No code or configuration change needed.
-async function enableCV() {
-  const link = document.getElementById('cv-download');
-  try {
-    const response = await fetch(link.href, { method: 'HEAD', cache: 'no-store' });
-    // Check the type as some static hosts return an HTML fallback for missing files.
-    if (!response.ok || !response.headers.get('content-type')?.includes('application/pdf')) return;
-    link.hidden = false;
-    document.getElementById('cv-pending').hidden = true;
-    document.getElementById('cv-note').textContent = 'Curriculum vitae · PDF';
-  } catch {
-    // Keep the honest “coming soon” state when offline or without a PDF.
-  }
-}
-enableCV();
 document.getElementById('year').textContent = new Date().getFullYear();
 
 // Keep the research toolbar below the header as its height changes.
