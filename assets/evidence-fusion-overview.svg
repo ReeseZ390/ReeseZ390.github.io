@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="820" viewBox="0 0 1800 820" role="img" aria-labelledby="title desc">
+  <title id="title">Sequential evidence fusion with explicit weighting steps</title>
+  <desc id="desc">Based on Figure 1 and Algorithm 2 of Conflict management in sequential evidence combination. Separate straight black paths carry the new observation and the previous fused result to weighted averaging. Each input independently branches into an odds-based probability transformation followed by entropy weighting. The previous result's weighting path additionally scales by its history count. Red side paths deliver the resulting weights to the average; the original evidence stays on the straight black paths. The averaged evidence is used twice in one Dempster combination, and the updated fused result is reused at the next observation. The carried state includes the evidence count. Visible labels name the method's steps without mathematical formulas.</desc>
+  <defs>
+    <marker id="main-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#282828" stroke-width="1.35"/></marker>
+    <marker id="side-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#963d32" stroke-width="1.35"/></marker>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#282828;font-size:26px}
+      .heading{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:700}
+      .label{font-family:Georgia,'Times New Roman',serif;font-size:30px;font-weight:700}
+      .method{font-family:Georgia,'Times New Roman',serif;font-size:27px;font-weight:700;fill:#963d32}
+      .main{fill:none;stroke:#282828;stroke-width:2.5;stroke-linejoin:round;marker-end:url(#main-arrow)}
+      .edge{fill:none;stroke:#282828;stroke-width:2.5;stroke-linejoin:round}
+      .side{fill:none;stroke:#963d32;stroke-width:1.7;stroke-linejoin:round;marker-end:url(#side-arrow)}
+    </style>
+  </defs>
+  <rect width="1800" height="820" fill="#fff"/>
+  <text x="50" y="63" class="heading">Update with one new observation</text>
+
+  <!-- Raw evidence is the main flow; the two inputs remain separate until averaging. -->
+  <text x="50" y="310" class="label">New observation</text>
+  <path d="M325 300H987" class="main"/>
+  <circle cx="405" cy="300" r="3.3" fill="#282828"/>
+  <text x="50" y="470" class="label">Previous result</text>
+  <path d="M325 460H987" class="main"/>
+  <circle cx="405" cy="460" r="3.3" fill="#282828"/>
+
+  <!-- Each named design step is visible, rather than collapsed into Compute weight. -->
+  <g id="new-observation-weighting">
+    <path d="M405 300V175H430" class="side"/>
+    <text x="450" y="144" class="method">Odds-based</text>
+    <text x="450" y="176" class="method">probability</text>
+    <text x="450" y="208" class="method">transform</text>
+    <path d="M640 175H670" class="side"/>
+    <text x="690" y="160" class="method">Entropy</text>
+    <text x="690" y="192" class="method">weighting</text>
+    <path d="M850 175H1080V226" class="side"/>
+  </g>
+
+  <g id="previous-result-weighting">
+    <path d="M405 460V585H430" class="side"/>
+    <text x="450" y="554" class="method">Odds-based</text>
+    <text x="450" y="586" class="method">probability</text>
+    <text x="450" y="618" class="method">transform</text>
+    <path d="M640 585H670" class="side"/>
+    <text x="690" y="570" class="method">Entropy</text>
+    <text x="690" y="602" class="method">weighting</text>
+    <path d="M840 585H855" class="side"/>
+    <text x="875" y="570" class="method">Scale by</text>
+    <text x="875" y="602" class="method">history count</text>
+    <path d="M1065 585H1080V534" class="side"/>
+  </g>
+
+  <ellipse cx="1080" cy="380" rx="105" ry="150" fill="#fff" stroke="#282828" stroke-width="1.8"/>
+  <text x="1080" y="370" text-anchor="middle" class="label" style="font-size:28px">Weighted</text>
+  <text x="1080" y="406" text-anchor="middle" class="label" style="font-size:28px">average</text>
+
+  <!-- One self-combination of the weighted-average evidence. -->
+  <path d="M1185 380H1220" class="edge"/>
+  <circle cx="1220" cy="380" r="3.3" fill="#282828"/>
+  <path d="M1220 380V335H1265L1296 360" class="main"/>
+  <path d="M1220 380V425H1265L1296 400" class="main"/>
+  <circle cx="1370" cy="380" r="72" fill="#fff" stroke="#282828" stroke-width="1.8"/>
+  <text x="1370" y="369" text-anchor="middle" class="label" style="font-size:24px">Dempster</text>
+  <text x="1370" y="402" text-anchor="middle" class="label" style="font-size:24px">combine</text>
+  <path d="M1446 380H1520" class="main"/>
+  <text x="1540" y="389" class="label">Updated result</text>
+
+  <path d="M1660 420V690H150V500" class="side"/>
+  <text x="900" y="745" text-anchor="middle" style="fill:#963d32;font-family:Georgia,'Times New Roman',serif;font-size:27px;font-style:italic">Keep this result for the next observation.</text>
+</svg>

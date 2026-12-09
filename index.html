@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zixuan Zhou — Ph.D. student in Electrical and Computer Engineering at the University of Wisconsin–Madison. Research in high-performance computing, compilers, and quantum computing.">
+  <meta name="theme-color" content="#f7f9fb">
+  <title>Zixuan Zhou | UW–Madison</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#about" aria-label="Zixuan Zhou home">Zixuan Zhou<span class="wordmark-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a><a href="#research">Research</a><a href="#publications">Publications</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-layout">
+    <aside class="profile" aria-label="Profile">
+      <img class="portrait" src="assets/portrait.jpg" alt="Zixuan Zhou" width="1815" height="2420" decoding="async" fetchpriority="high">
+      <h1>Zixuan Zhou</h1>
+      <p class="profile-role">Ph.D. Student</p>
+      <p class="affiliation">Electrical &amp; Computer Engineering<br>University of Wisconsin–Madison</p>
+      <p class="location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Madison, Wisconsin</p>
+      <a class="email-link" href="mailto:zzhou753@wisc.edu">zzhou753@wisc.edu</a>
+      <div class="social-links"><a href="https://www.linkedin.com/in/zixuan-zhou-774614434">LinkedIn</a></div>
+      <div class="cv-area">
+        <a id="cv-download" class="button" href="assets/cv.pdf" download="Zixuan-Zhou-CV.pdf" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Download CV</a>
+        <button id="cv-pending" class="button" type="button" disabled aria-describedby="cv-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg>Download CV</button>
+        <p id="cv-note">Updated CV coming soon.</p>
+        <noscript><p class="no-script">If available, <a href="assets/cv.pdf" download>download the CV here</a>.</p></noscript>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section id="about" class="about-section" aria-label="About Zixuan Zhou">
+        <p class="intro">Hi, I’m Zixuan. I’m a first-year Ph.D. student and Schmitz Fellow in the Department of Electrical and Computer Engineering at the <strong>University of Wisconsin–Madison</strong>, working with <strong><a href="https://tsung-wei-huang.github.io/">Prof. Tsung-Wei Huang</a></strong>. Previously, I earned my B.S. in Computer Science and Technology from <strong>Fudan University</strong> in 2026.</p>
+        <p><strong>My research interests center on making computation faster.</strong> This spans efficient algorithm design and parallelism, compiler and runtime optimizations that improve hardware utilization, and LLM-assisted tools for discovering new optimization opportunities. My interests also extend to quantum computing and the possibilities for acceleration offered by alternative models of computation. My current work focuses on LLM-guided graph optimization.</p>
+      </section>
+
+      <section id="research" aria-labelledby="research-title">
+        <div class="section-heading"><h2 id="research-title">Research</h2><span>Selected experience</span></div>
+        <div class="research-carousel" role="region" aria-roledescription="carousel" aria-labelledby="research-title">
+          <div class="research-navigation" role="group" aria-label="Research navigation" hidden>
+            <button class="research-arrow" id="research-previous" type="button" aria-label="Previous research project" aria-controls="research-slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+            <div class="research-status" role="status" aria-live="polite" aria-atomic="true"><span id="research-position">1 / 3</span><span id="research-label">SSTA graph optimization</span></div>
+            <button class="research-arrow" id="research-next" type="button" aria-label="Next research project" aria-controls="research-slides"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+          </div>
+          <div id="research-slides">
+        <article class="research-item" data-project-label="SSTA graph optimization" aria-labelledby="research-ssta-title">
+          <div class="item-meta"><span>Current work</span><time>2026 – Present</time></div>
+          <h3 id="research-ssta-title">Rewrite discovery and scalable SSTA optimization</h3>
+          <p>Statistical static timing analysis (SSTA) checks circuit timing under manufacturing and operating variation. Large, irregular computation graphs make it expensive, and efficient implementations still rely on expert knowledge and manual tuning. Two challenges follow: discovering better rewrites systematically, and searching their combinations without prohibitive optimization time.</p>
+          <figure class="method-overview">
+            <div class="overview-scroll" role="region" aria-label="SSTA optimization pipeline; scroll horizontally on smaller screens" tabindex="0">
+              <a class="diagram-link" href="assets/ssta-overview.svg" aria-label="Open the full-size SSTA optimization pipeline"><img src="assets/ssta-overview.svg" width="1600" height="1040" alt="Two complementary research contributions. A: the SSTA graph, existing rules, and optimization knowledge guide LLM proposals of LHS-equivalent-to-RHS rewrites. A handbook represents human-defined constraints, search directions, and a prescribed discovery procedure. Validation and GPU measurement lead to a rule set; previous-round rules and results feed the next round. B: circuit inputs use the OpenTimer-derived Verilog parser in the SSTA-X front end. DP favors cuts between densely connected regions with sparse cross-region dependencies. Boundary windows and a larger whole-graph view show the later search scopes. Each scope includes EqSat and extraction. Graph layouts are illustrative."></a>
+            </div>
+            <figcaption>Two contributions: discover useful rewrites, then make their search scalable. <a href="assets/ssta-overview.svg">View full-size diagram</a>.</figcaption>
+          </figure>
+          <p>The framework pairs <strong>LLM-guided rewrite discovery</strong> with <strong>partitioned equality saturation</strong>. Graphs, existing rules, and human-defined guidance steer proposals; validation and GPU measurements feed the next round. Dynamic programming favors sparsely connected cuts, followed by boundary and whole-graph passes to keep the search scalable. Circuit preparation uses SSTA-X’s adapted <a href="https://github.com/OpenTimer/OpenTimer">OpenTimer</a> Verilog parser.</p>
+          <p class="research-outcome">VGA LCD: <strong class="outcome-value">19.3×</strong> faster GPU execution and <strong class="outcome-value">538×</strong> faster rewrite search.</p>
+          <div class="research-footer">
+            <p class="advisor">Research Assistant · UW–Madison · Advisor: <a href="https://tsung-wei-huang.github.io/">Prof. Tsung-Wei Huang</a></p>
+          </div>
+        </article>
+        <article class="research-item" data-project-label="Quantum error correction" aria-labelledby="research-ihtc-title">
+          <div class="item-meta"><span>Undergraduate thesis</span><span>Jan. – May 2026</span></div>
+          <h3 id="research-ihtc-title">Faster neural decoding for quantum error correction</h3>
+          <p>Quantum error correction repeatedly measures a device to detect errors. AlphaQubit processes this measurement history round by round, making long sequences expensive to decode. Can we shorten the history while retaining the information that matters?</p>
+          <figure class="method-overview">
+            <div class="overview-scroll" role="region" aria-label="IHTC temporal compression overview; scroll horizontally on smaller screens" tabindex="0">
+              <a class="diagram-link" href="assets/ihtc-overview.svg" aria-label="Open the full-size IHTC surface-code overview"><img src="assets/ihtc-overview.svg" width="1960" height="870" loading="lazy" alt="Surface-code measurement history shown as stacked qubit lattices with X and Z stabilizer checks, using the original thesis artwork. IHTC retains an important anchor, aggregates a moderately informative window into two segments, and merges a low-importance window into one step. The shorter history has fewer embedding and recurrent decoder steps before logical-error readout. Twelve-to-six compression is an illustrative example."></a>
+            </div>
+            <figcaption>Illustrative local windows; compression varies by sample. <a href="assets/ihtc-overview.svg">View full-size diagram</a>.</figcaption>
+          </figure>
+          <p>My main contribution is <strong>Importance-aware Heuristic Temporal Compression (IHTC)</strong>. It uses uncertainty, changes between rounds, and detection-event activity to decide where to retain detail and where to compress. Local weighted aggregation shortens the effective sequence without adding a student model. The broader thesis also explores adaptive training schedules and student–teacher cascades.</p>
+          <p class="research-outcome"><strong class="outcome-value">1.27×</strong> mean decoding throughput at code distance 7.</p>
+          <div class="research-footer">
+            <p class="advisor">Research Assistant · Fudan University · Advisor: Prof. You Zhou</p>
+          </div>
+        </article>
+        <article class="research-item" data-project-label="Sequential evidence fusion" aria-labelledby="research-fusion-title">
+          <div class="item-meta"><span>Information Sciences · 2026</span><span>Vol. 734 · Article 122958</span></div>
+          <h3 id="research-fusion-title">Sequential evidence fusion for real-time decisions</h3>
+          <p>Real-time sensor systems must update decisions as observations arrive, even when sources strongly disagree. Many conflict-handling methods repeatedly process the accumulated evidence, delaying feedback as data grows.</p>
+          <figure class="method-overview">
+            <div class="overview-scroll" role="region" aria-label="Sequential evidence fusion overview; scroll horizontally on smaller screens" tabindex="0">
+              <a class="diagram-link" href="assets/evidence-fusion-overview.svg" aria-label="Open the full-size sequential evidence fusion pipeline"><img src="assets/evidence-fusion-overview.svg" width="1800" height="820" loading="lazy" alt="The new observation and the previous result each travel straight along a black path into weighted averaging. Separate red side paths explicitly show each input undergoing odds-based probability transformation and entropy weighting. The previous result's weight is then scaled by its history count. The weighted average is combined with itself using Dempster's rule, and the updated result is retained for the next observation. The diagram names the method's design steps without formulas."></a>
+            </div>
+            <figcaption>Keep the latest result, add one observation, and repeat. <a href="assets/evidence-fusion-overview.svg">View full-size diagram</a>.</figcaption>
+          </figure>
+          <p>We introduce <strong>sequential, conflict-aware fusion</strong>: keep the current result and update it with one new observation at a time. Each input is weighted through an odds-based probability transformation and entropy weighting; the previous result also carries its observation count. Reusing the previous result avoids repeatedly processing all earlier observations.</p>
+          <p class="research-outcome"><strong class="outcome-value">18.5%</strong> increase in average target probability on radar observation data.</p>
+          <div class="research-footer">
+            <p class="advisor">Research Assistant · Chongqing University · Advisor: Prof. Fuyuan Xiao</p>
+            <a class="research-paper-link" href="https://doi.org/10.1016/j.ins.2025.122958">First-author paper ↗</a>
+          </div>
+        </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-title">
+        <div class="section-heading"><h2 id="publications-title">Publications</h2><span>Journal article</span></div>
+        <article class="publication">
+          <span class="publication-year">2026</span>
+          <div><h3><a href="https://doi.org/10.1016/j.ins.2025.122958">Conflict Management in Sequential Evidence Combination</a></h3>
+          <p class="authors"><strong>Zixuan Zhou</strong>, Fuyuan Xiao</p>
+          <p class="venue"><i>Information Sciences</i>, vol. 734, article 122958</p>
+          <a class="paper-link" href="https://doi.org/10.1016/j.ins.2025.122958">Read paper <span class="doi">· DOI: 10.1016/j.ins.2025.122958</span></a></div>
+        </article>
+      </section>
+
+      <section class="contact-section" aria-labelledby="contact-title"><h2 class="eyebrow" id="contact-title">LET’S CONNECT</h2><p>For questions about my research or potential collaborations, feel free to get in touch.</p><a href="mailto:zzhou753@wisc.edu">zzhou753@wisc.edu</a></section>
+      <footer><span>© <span id="year">2026</span> Zixuan Zhou</span><a href="#about">Back to top</a></footer>
+    </main>
+  </div>
+</body>
+</html>
