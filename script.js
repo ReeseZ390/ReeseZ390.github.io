@@ -15,6 +15,15 @@ async function enableCV() {
 enableCV();
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// Keep the research toolbar below the header as its height changes.
+const siteHeader = document.querySelector('.site-header');
+function updateHeaderOffset() {
+  document.documentElement.style.setProperty('--site-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+}
+updateHeaderOffset();
+if ('ResizeObserver' in window) new ResizeObserver(updateHeaderOffset).observe(siteHeader);
+else window.addEventListener('resize', updateHeaderOffset);
+
 // Only the research region changes; all projects remain readable without JS.
 function initializeResearchCarousel() {
   const carousel = document.querySelector('.research-carousel');
@@ -40,6 +49,14 @@ function initializeResearchCarousel() {
     }
     position.textContent = `${current + 1} / ${slides.length}`;
     label.textContent = active.dataset.projectLabel;
+    // A project switched midway through reading should start below its controls.
+    if (direction) {
+      const toolbar = carousel.querySelector('.research-toolbar');
+      const offset = siteHeader.getBoundingClientRect().height + toolbar.offsetHeight + 12;
+      if (active.getBoundingClientRect().top < offset) {
+        window.scrollTo({ top: window.scrollY + active.getBoundingClientRect().top - offset, behavior: 'instant' });
+      }
+    }
   }
 
   document.getElementById('research-previous').addEventListener('click', () => showProject(current - 1, -1));
