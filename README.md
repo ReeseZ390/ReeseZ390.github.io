@@ -19,3 +19,9 @@ Upload these files and the `assets` directory to the root of your `username.gith
 - Edit `index.html` for the page content, `styles.css` for its appearance, and `script.js` for interactions.
 - Replace `assets/portrait.jpg` to update the profile photo.
 - Add a final CV at `assets/cv.pdf` to enable the download button automatically.
+
+Research 标题和翻页栏在研究区域内固定于站点导航下方，离开该区域后退出。手机宽图保留可读尺寸，提供横向滑动提示，放大链接保留在图下方。
+
+第一、第三张 overview 调整了节点与连线的纵向间距，保持文字、字号及风格；第二张 QEC 图的内容与布局保持原样，底色统一为白色；三张图外层均不添加上下内边距。
+
+第三项 Research 顶部显示期刊年份、链接至 DOI 的正式论文题目，以及普通文字作者名单；底部仅保留研究署名。

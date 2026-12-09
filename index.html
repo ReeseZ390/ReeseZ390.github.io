@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zixuan Zhou — Ph.D. student in Electrical and Computer Engineering at the University of Wisconsin–Madison. Research in high-performance computing, compilers, and quantum computing.">
-  <meta name="theme-color" content="#f7f9fb">
+  <meta name="theme-color" content="#faf8f4">
   <title>Zixuan Zhou | UW–Madison</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
@@ -60,9 +60,9 @@
           <h3 id="research-ssta-title">Rewrite discovery and scalable SSTA optimization</h3>
           <p>Statistical static timing analysis (SSTA) checks circuit timing under manufacturing and operating variation. Large, irregular computation graphs make it expensive, and efficient implementations still rely on expert knowledge and manual tuning. Two challenges follow: discovering better rewrites systematically, and searching their combinations without prohibitive optimization time.</p>
           <figure class="method-overview">
-            <div class="diagram-tools"><span>↔ Swipe to explore</span><a href="assets/ssta-overview.svg" target="_blank" rel="noopener">Open full diagram ↗</a></div>
+            <div class="diagram-tools"><span>↔ Swipe to explore</span></div>
             <div class="overview-scroll" role="region" aria-label="SSTA optimization pipeline; scroll horizontally on smaller screens" tabindex="0">
-              <a class="diagram-link" href="assets/ssta-overview.svg" aria-label="Open the full-size SSTA optimization pipeline"><img src="assets/ssta-overview.svg" width="1600" height="1040" alt="Two complementary research contributions. A: the SSTA graph, existing rules, and optimization knowledge guide LLM proposals of LHS-equivalent-to-RHS rewrites. A handbook represents human-defined constraints, search directions, and a prescribed discovery procedure. Validation and GPU measurement lead to a rule set; previous-round rules and results feed the next round. B: circuit inputs use the OpenTimer-derived Verilog parser in the SSTA-X front end. DP favors cuts between densely connected regions with sparse cross-region dependencies. Boundary windows and a larger whole-graph view show the later search scopes. Each scope includes EqSat and extraction. Graph layouts are illustrative."></a>
+              <a class="diagram-link" href="assets/ssta-overview.svg" aria-label="Open the full-size SSTA optimization pipeline"><img src="assets/ssta-overview.svg" width="1600" height="840" alt="Two complementary research contributions. A: the SSTA graph, existing rules, and optimization knowledge guide LLM proposals of LHS-equivalent-to-RHS rewrites. A handbook represents human-defined constraints, search directions, and a prescribed discovery procedure. Validation and GPU measurement lead to a rule set; previous-round rules and results feed the next round. B: circuit inputs use the OpenTimer-derived Verilog parser in the SSTA-X front end. DP favors cuts between densely connected regions with sparse cross-region dependencies. Boundary windows and a larger whole-graph view show the later search scopes. Each scope includes EqSat and extraction. Graph layouts are illustrative."></a>
             </div>
             <figcaption>Two contributions: discover useful rewrites, then make their search scalable. <a href="assets/ssta-overview.svg">View full-size diagram</a>.</figcaption>
           </figure>
@@ -77,7 +77,7 @@
           <h3 id="research-ihtc-title">Faster neural decoding for quantum error correction</h3>
           <p>Quantum error correction repeatedly measures a device to detect errors. AlphaQubit processes this measurement history round by round, making long sequences expensive to decode. Can we shorten the history while retaining the information that matters?</p>
           <figure class="method-overview">
-            <div class="diagram-tools"><span>↔ Swipe to explore</span><a href="assets/ihtc-overview.svg" target="_blank" rel="noopener">Open full diagram ↗</a></div>
+            <div class="diagram-tools"><span>↔ Swipe to explore</span></div>
             <div class="overview-scroll" role="region" aria-label="IHTC temporal compression overview; scroll horizontally on smaller screens" tabindex="0">
               <a class="diagram-link" href="assets/ihtc-overview.svg" aria-label="Open the full-size IHTC surface-code overview"><img src="assets/ihtc-overview.svg" width="1960" height="870" loading="lazy" alt="Surface-code measurement history shown as stacked qubit lattices with X and Z stabilizer checks, using the original thesis artwork. IHTC retains an important anchor, aggregates a moderately informative window into two segments, and merges a low-importance window into one step. The shorter history has fewer embedding and recurrent decoder steps before logical-error readout. Twelve-to-six compression is an illustrative example."></a>
             </div>
@@ -91,12 +91,13 @@
         </article>
         <article class="research-item" data-project-label="Sequential evidence fusion" aria-labelledby="research-fusion-title">
           <div class="item-meta"><span>Information Sciences · 2026</span><span>Vol. 734 · Article 122958</span></div>
-          <h3 id="research-fusion-title">Sequential evidence fusion for real-time decisions</h3>
+          <h3 id="research-fusion-title"><a href="https://doi.org/10.1016/j.ins.2025.122958">Conflict Management in Sequential Evidence Combination</a></h3>
+          <p class="research-authors">Zixuan Zhou, Fuyuan Xiao</p>
           <p>Real-time sensor systems must update decisions as observations arrive, even when sources strongly disagree. Many conflict-handling methods repeatedly process the accumulated evidence, delaying feedback as data grows.</p>
           <figure class="method-overview">
-            <div class="diagram-tools"><span>↔ Swipe to explore</span><a href="assets/evidence-fusion-overview.svg" target="_blank" rel="noopener">Open full diagram ↗</a></div>
+            <div class="diagram-tools"><span>↔ Swipe to explore</span></div>
             <div class="overview-scroll" role="region" aria-label="Sequential evidence fusion overview; scroll horizontally on smaller screens" tabindex="0">
-              <a class="diagram-link" href="assets/evidence-fusion-overview.svg" aria-label="Open the full-size sequential evidence fusion pipeline"><img src="assets/evidence-fusion-overview.svg" width="1800" height="820" loading="lazy" alt="The new observation and the previous result each travel straight along a black path into weighted averaging. Separate red side paths explicitly show each input undergoing odds-based probability transformation and entropy weighting. The previous result's weight is then scaled by its history count. The weighted average is combined with itself using Dempster's rule, and the updated result is retained for the next observation. The diagram names the method's design steps without formulas."></a>
+              <a class="diagram-link" href="assets/evidence-fusion-overview.svg" aria-label="Open the full-size sequential evidence fusion pipeline"><img src="assets/evidence-fusion-overview.svg" width="1800" height="644" loading="lazy" alt="The new observation and the previous result each travel straight along a black path into weighted averaging. Separate red side paths explicitly show each input undergoing odds-based probability transformation and entropy weighting. The previous result's weight is then scaled by its history count. The weighted average is combined with itself using Dempster's rule, and the updated result is retained for the next observation. The diagram names the method's design steps without formulas."></a>
             </div>
             <figcaption>Keep the latest result, add one observation, and repeat. <a href="assets/evidence-fusion-overview.svg">View full-size diagram</a>.</figcaption>
           </figure>
@@ -104,7 +105,6 @@
           <p class="research-outcome"><strong class="outcome-value">18.5%</strong> increase in average target probability on radar observation data.</p>
           <div class="research-footer">
             <p class="advisor">Research Assistant · Chongqing University · Advisor: Prof. Fuyuan Xiao</p>
-            <a class="research-paper-link" href="https://doi.org/10.1016/j.ins.2025.122958">First-author paper ↗</a>
           </div>
         </article>
           </div>

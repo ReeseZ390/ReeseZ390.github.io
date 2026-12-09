@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
   <title id="title">Iterative rewrite discovery and partitioned equality saturation</title>
   <desc id="desc">Panel A: the SSTA graph, existing rule set, and optimization knowledge guide LLM proposals of guarded LHS-equivalent-to-RHS rewrites. An open handbook represents human-defined guidance: constraints, search directions, and a prescribed discovery procedure. Proposals are validated and measured on the GPU; the resulting rules and previous-round results return to the next round. The handbook denotes guidance for the research workflow, not an implemented automatic direction-weighting library. Panel B: circuit inputs use the OpenTimer-derived Verilog parser in the SSTA-X front end before SSTA tensor-graph construction. DP favors sparse cuts: three internally dense regions here share only one dependency across each cut. Boundary windows span cuts, while a larger whole-graph view retains all three regions for selected global relations. Every search scope includes saturation and extraction. Graphs are conceptual, not measured circuit sizes.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#282828" stroke-width="1.35"/></marker>
-    <marker id="red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#963d32" stroke-width="1.35"/></marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#282828" stroke-width="1.35" /></marker>
+    <marker id="red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#963d32" stroke-width="1.35" /></marker>
     <style>
       text{font-family:Arial,Helvetica,sans-serif;fill:#282828;font-size:26px}
       .panel{font-family:Georgia,'Times New Roman',serif;font-size:36px;font-weight:700}
@@ -21,134 +21,134 @@
       .node{fill:#fff;stroke:#282828;stroke-width:2}
       .cut{fill:none;stroke:#963d32;stroke-width:1.6;stroke-dasharray:5 6}
     </style>
-    <!-- The same complete topology is reused for the input, DP and whole-graph views. -->
+
     <g id="clustered-dag">
       <g class="edge">
-        <path d="M0 55 40 10 75 30 125 55M0 55 40 100 75 80 125 55M40 10 75 80M40 100 75 30"/>
-        <path d="M125 55H190"/>
-        <path d="M190 55 225 10 260 30 305 55M190 55 225 100 260 80 305 55M225 10 260 80M225 100 260 30"/>
-        <path d="M305 55H365"/>
-        <path d="M365 55 400 20 430 55M365 55 400 90 430 55"/>
+        <path d="M0 55 40 10 75 30 125 55M0 55 40 100 75 80 125 55M40 10 75 80M40 100 75 30" />
+        <path d="M125 55H190" />
+        <path d="M190 55 225 10 260 30 305 55M190 55 225 100 260 80 305 55M225 10 260 80M225 100 260 30" />
+        <path d="M305 55H365" />
+        <path d="M365 55 400 20 430 55M365 55 400 90 430 55" />
       </g>
       <g class="node">
-        <circle cx="0" cy="55" r="7"/><circle cx="40" cy="10" r="7"/><circle cx="40" cy="100" r="7"/><circle cx="75" cy="30" r="7"/><circle cx="75" cy="80" r="7"/><circle cx="125" cy="55" r="7"/>
-        <circle cx="190" cy="55" r="7"/><circle cx="225" cy="10" r="7"/><circle cx="225" cy="100" r="7"/><circle cx="260" cy="30" r="7"/><circle cx="260" cy="80" r="7"/><circle cx="305" cy="55" r="7"/>
-        <circle cx="365" cy="55" r="7"/><circle cx="400" cy="20" r="7"/><circle cx="400" cy="90" r="7"/><circle cx="430" cy="55" r="7"/>
+        <circle cx="0" cy="55" r="7" /><circle cx="40" cy="10" r="7" /><circle cx="40" cy="100" r="7" /><circle cx="75" cy="30" r="7" /><circle cx="75" cy="80" r="7" /><circle cx="125" cy="55" r="7" />
+        <circle cx="190" cy="55" r="7" /><circle cx="225" cy="10" r="7" /><circle cx="225" cy="100" r="7" /><circle cx="260" cy="30" r="7" /><circle cx="260" cy="80" r="7" /><circle cx="305" cy="55" r="7" />
+        <circle cx="365" cy="55" r="7" /><circle cx="400" cy="20" r="7" /><circle cx="400" cy="90" r="7" /><circle cx="430" cy="55" r="7" />
       </g>
     </g>
     <g id="window-dag">
-      <path d="M0 0H60M0 0 60 60M0 60H60M60 0H120M60 60 120 0M60 60H120M120 0H180M120 0 180 60M120 60H180" class="edge"/>
-      <g class="node"><circle cx="0" cy="0" r="7"/><circle cx="0" cy="60" r="7"/><circle cx="60" cy="0" r="7"/><circle cx="60" cy="60" r="7"/><circle cx="120" cy="0" r="7"/><circle cx="120" cy="60" r="7"/><circle cx="180" cy="0" r="7"/><circle cx="180" cy="60" r="7"/></g>
+      <path d="M0 0H60M0 0 60 60M0 60H60M60 0H120M60 60 120 0M60 60H120M120 0H180M120 0 180 60M120 60H180" class="edge" />
+      <g class="node"><circle cx="0" cy="0" r="7" /><circle cx="0" cy="60" r="7" /><circle cx="60" cy="0" r="7" /><circle cx="60" cy="60" r="7" /><circle cx="120" cy="0" r="7" /><circle cx="120" cy="60" r="7" /><circle cx="180" cy="0" r="7" /><circle cx="180" cy="60" r="7" /></g>
     </g>
   </defs>
-  <rect width="1600" height="1040" fill="#fff"/>
+  <rect width="1600" height="840" fill="#fff" />
 
-  <text x="48" y="66" class="letter">A</text>
-  <text x="99" y="65" class="panel">LLM-guided rewrite discovery</text>
+  <text x="48" y="52.785" class="letter">A</text>
+  <text x="99" y="52" class="panel">LLM-guided rewrite discovery</text>
 
-  <!-- Foundational inputs available to each batch of discovery. -->
-  <text x="55" y="175" class="context">SSTA graph</text>
-  <text x="55" y="225" class="context">Existing rule set</text>
-  <text x="55" y="275" class="context">Optimization knowledge</text>
-  <path d="M350 168H371L400 218M350 218H400M350 268H371L400 218" class="edge"/>
-  <path d="M400 218V390H435" class="flow"/>
 
-  <!-- Human-authored guidance constrains the discovery process at a high level. -->
-  <text x="455" y="130" class="stage">Human-defined guidance</text>
+  <text x="55" y="139" class="context">SSTA graph</text>
+  <text x="55" y="179" class="context">Existing rule set</text>
+  <text x="55" y="219" class="context">Optimization knowledge</text>
+  <path d="M 350 133.4 H 371 L 400 173.4 M 350 173.4 H 400 M 350 213.4 H 371 L 400 173.4" class="edge" />
+  <path d="M 400 173.4 V 310.769 H 435" class="flow" />
+
+
+  <text x="455" y="103" class="stage">Human-defined guidance</text>
   <g fill="#fff" stroke="#282828" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M483 174Q543 155 603 174Q663 155 723 174V260Q663 241 603 260Q543 241 483 260Z"/>
-    <path d="M603 174V260" fill="none"/>
+    <path d="M 483 138.2 Q 543 123 603 138.2 Q 663 123 723 138.2 V 207 Q 663 191.8 603 207 Q 543 191.8 483 207 Z" />
+    <path d="M 603 138.2 V 207" fill="none" />
   </g>
   <g fill="none" stroke="#525252" stroke-width="1.5">
-    <path d="M500 192Q541 182 583 192M500 214Q541 204 583 214M500 236Q541 226 563 231"/>
-    <path d="M623 192Q664 182 706 192M623 214Q664 204 706 214M623 236Q664 226 688 232"/>
+    <path d="M 500 152.6 Q 541 144.6 583 152.6 M 500 170.2 Q 541 162.2 583 170.2 M 500 187.8 Q 541 179.8 563 183.8" />
+    <path d="M 623 152.6 Q 664 144.6 706 152.6 M 623 170.2 Q 664 162.2 706 170.2 M 623 187.8 Q 664 179.8 688 184.6" />
   </g>
-  <path d="M603 274V300" class="flow"/>
+  <path d="M 603 218.2 V 237.636" class="flow" />
 
-  <text x="458" y="330" class="stage process">LLM proposes</text>
-  <text x="459" y="395" class="math">LHS ≡ RHS</text>
-  <path d="M680 390H742" class="flow"/>
+  <text x="458" y="260" class="stage process">LLM proposes</text>
+  <text x="459" y="315" class="math">LHS ≡ RHS</text>
+  <path d="M 680 310.769 H 742" class="flow" />
 
-  <text x="770" y="330" class="stage process">Validate</text>
-  <text x="770" y="380" style="font-size:24px">Guards</text>
-  <text x="770" y="424" style="font-size:24px">Edge cases</text>
-  <path d="m927 366 8 8 15-19" fill="none" stroke="#282828" stroke-width="2.3"/>
-  <path d="m929 405 18 18m0-18-18 18" fill="none" stroke="#963d32" stroke-width="2.3"/>
-  <path d="M970 390H1010" class="flow"/>
+  <text x="770" y="260" class="stage process">Validate</text>
+  <text x="770" y="302.308" style="font-size:24px">Guards</text>
+  <text x="770" y="344" style="font-size:24px">Edge cases</text>
+  <path d="M 927 290.462 L 935 297.231 L 950 281.154" fill="none" stroke="#282828" stroke-width="2.3" />
+  <path d="M 929 325 L 947 343 M 947 325 L 929 343" fill="none" stroke="#963d32" stroke-width="2.3" />
+  <path d="M 970 310.769 H 1010" class="flow" />
 
-  <text x="1017" y="330" class="stage process">GPU measurement</text>
-  <path d="M1031 415H1170" stroke="#282828" stroke-width="1.6"/>
-  <path d="M1050 413V378M1090 413V354M1130 413V366" stroke="#282828" stroke-width="9"/>
-  <path d="M1220 390H1305" class="flow"/>
+  <text x="1017" y="260" class="stage process">GPU measurement</text>
+  <path d="M 1031 335 H 1170" stroke="#282828" stroke-width="1.6" />
+  <path d="M 1050 333 V 300.615 M 1090 333 V 280.308 M 1130 333 V 290.462" stroke="#282828" stroke-width="9" />
+  <path d="M 1220 310.769 H 1305" class="flow" />
 
-  <text x="1327" y="330" class="stage process">Rule set</text>
+  <text x="1327" y="260" class="stage process">Rule set</text>
   <g fill="#fff" stroke="#282828" stroke-width="1.7">
-    <rect x="1326" y="379" width="142" height="86"/>
-    <rect x="1338" y="367" width="142" height="86"/>
-    <rect x="1350" y="355" width="142" height="86"/>
+    <rect x="1326" y="301.462" width="142" height="83.538" />
+    <rect x="1338" y="291.308" width="142" height="81.692" />
+    <rect x="1350" y="281.154" width="142" height="79.846" />
   </g>
-  <g class="edge"><path d="M1367 379H1389M1415 379H1474M1367 403H1389M1415 403H1474M1367 427H1389M1415 427H1474"/></g>
-  <text x="1395" y="385" class="small italic">≡</text>
-  <text x="1395" y="409" class="small italic">≡</text>
-  <text x="1395" y="433" class="small italic">≡</text>
+  <g class="edge"><path d="M 1367 301.462 H 1389 M 1415 301.462 H 1474 M 1367 323 H 1389 M 1415 323 H 1474 M 1367 347 H 1389 M 1415 347 H 1474" /></g>
+  <text x="1395" y="306.538" class="small italic">≡</text>
+  <text x="1395" y="329" class="small italic">≡</text>
+  <text x="1395" y="353" class="small italic">≡</text>
 
-  <!-- The next batch receives both the accumulated rules and measured outcomes. -->
-  <path d="M1410 465V482H550V420" class="rule-flow"/>
-  <path d="M850 438V482" fill="none" stroke="#963d32" stroke-width="1.8"/>
-  <circle cx="850" cy="482" r="3" fill="#963d32"/>
-  <path d="M1100 415V482" fill="none" stroke="#963d32" stroke-width="1.8"/>
-  <circle cx="1100" cy="482" r="3" fill="#963d32"/>
-  <text x="895" y="513" text-anchor="middle" class="italic red" style="font-size:24px">Next round: rules + results</text>
 
-  <path d="M48 545H1552" stroke="#282828" stroke-width="1"/>
-  <text x="48" y="599" class="letter">B</text>
-  <text x="99" y="598" class="panel">Partitioned equality saturation</text>
+  <path d="M 1410 385 V 405 H 550 V 340" class="rule-flow" />
+  <path d="M 850 358 V 405" fill="none" stroke="#963d32" stroke-width="1.8" />
+  <circle cx="850" cy="405" r="3" fill="#963d32" />
+  <path d="M 1100 335 V 405" fill="none" stroke="#963d32" stroke-width="1.8" />
+  <circle cx="1100" cy="405" r="3" fill="#963d32" />
+  <text x="895" y="433" text-anchor="middle" class="italic red" style="font-size:24px">Next round: rules + results</text>
 
-  <!-- The accumulated rule set supplies configured subsets to the three scopes. -->
-  <path d="M1492 390H1552V646H620V708" class="rule-flow"/>
-  <path d="M979 646V712" class="rule-flow"/>
-  <path d="M1255 646V708" class="rule-flow"/>
+  <path d="M 48 452 H 1552" stroke="#282828" stroke-width="1" />
+  <text x="48" y="500.729" class="letter">B</text>
+  <text x="99" y="500" class="panel">Partitioned equality saturation</text>
 
-  <!-- Existing circuit front end: make OpenTimer visible and keep its parser role explicit. -->
-  <text x="55" y="705" class="stage">SSTA-X front end</text>
+
+  <path d="M 1492 310.769 H 1552 V 535 H 620 V 571.6" class="rule-flow" />
+  <path d="M 979 535 V 573.733" class="rule-flow" />
+  <path d="M 1255 535 V 571.6" class="rule-flow" />
+
+
+  <text x="55" y="570" class="stage">SSTA-X front end</text>
   <g fill="#fff" stroke="#282828" stroke-width="1.5" stroke-linejoin="round">
-    <path d="M55 735H86L99 748V785H55Z"/><path d="M86 735V748H99" fill="none"/>
-    <path d="M107 735H138L151 748V785H107Z"/><path d="M138 735V748H151" fill="none"/>
-    <path d="M159 735H190L203 748V785H159Z"/><path d="M190 735V748H203" fill="none"/>
+    <path d="M 55 586 H 86 L 99 592.933 V 629 H 55 Z" /><path d="M 86 586 V 592.933 H 99" fill="none" />
+    <path d="M 107 586 H 138 L 151 592.933 V 629 H 107 Z" /><path d="M 138 586 V 592.933 H 151" fill="none" />
+    <path d="M 159 586 H 190 L 203 592.933 V 629 H 159 Z" /><path d="M 190 586 V 592.933 H 203" fill="none" />
   </g>
-  <text x="77" y="774" text-anchor="middle" style="font-size:18px">.v</text>
-  <text x="129" y="774" text-anchor="middle" style="font-size:18px">.lib</text>
-  <text x="181" y="774" text-anchor="middle" style="font-size:17px">.spef</text>
-  <path d="M216 761H227V795H238" class="flow"/>
-  <use href="#clustered-dag" transform="translate(245 782) scale(.23)"/>
-  <text x="55" y="830" class="stage red" style="font-size:30px">OpenTimer</text>
-  <text x="55" y="861" class="small">Verilog parser</text>
-  <path d="M355 795H370V805H391" class="flow"/>
+  <text x="77" y="618" text-anchor="middle" style="font-size:18px">.v</text>
+  <text x="129" y="618" text-anchor="middle" style="font-size:18px">.lib</text>
+  <text x="181" y="618" text-anchor="middle" style="font-size:17px">.spef</text>
+  <path d="M 216 605 H 227 V 639 H 238" class="flow" />
+  <use href="#clustered-dag" transform="translate(245 626) scale(.23)" />
+  <text x="55" y="674" class="stage red" style="font-size:30px">OpenTimer</text>
+  <text x="55" y="705" class="small">Verilog parser</text>
+  <path d="M 355 639 H 370 V 649 H 391" class="flow" />
 
-  <!-- Internally dense regions; each cut crosses exactly one dependency. -->
-  <use href="#clustered-dag" transform="translate(405 750)"/>
-  <path d="M560 727V886M740 727V886" class="cut"/>
-  <path d="M395 737V725H547V737M576 737V725H727V737M753 737V725H845V737" fill="none" stroke="#282828" stroke-width="1.5"/>
-  <path d="M855 805H883" class="flow"/>
 
-  <use href="#window-dag" transform="translate(898 778) scale(.9)"/>
-  <path d="M979 735V884" class="cut"/>
-  <ellipse cx="979" cy="805" rx="62" ry="68" fill="none" stroke="#963d32" stroke-width="2.2"/>
-  <path d="M1080 805H1120" class="flow"/>
+  <use href="#clustered-dag" transform="translate(405 594)" />
+  <path d="M 560 581.733 V 721.304 M 740 581.733 V 721.304" class="cut" />
+  <path d="M 395 587.067 V 580.667 H 547 V 587.067 M 576 587.067 V 580.667 H 727 V 587.067 M 753 587.067 V 580.667 H 845 V 587.067" fill="none" stroke="#282828" stroke-width="1.5" />
+  <path d="M 855 649 H 883" class="flow" />
 
-  <!-- The complete graph retains every cluster, at a larger size than the previous version. -->
-  <use href="#clustered-dag" transform="translate(1135 774) scale(.56)"/>
-  <path d="M1135 805C1170 705 1305 705 1376 805" class="rule-flow"/>
-  <path d="M1392 805H1424" class="flow"/>
+  <use href="#window-dag" transform="translate(898 622) scale(.9)" />
+  <path d="M 979 586 V 720" class="cut" />
+  <ellipse cx="979" cy="649" rx="62" ry="68" fill="none" stroke="#963d32" stroke-width="2.2" />
+  <path d="M 1080 649 H 1120" class="flow" />
 
-  <g class="edge"><path d="M1450 776 1496 805 1542 776M1450 834 1496 805 1542 834"/></g>
-  <g class="node"><circle cx="1450" cy="776" r="7"/><circle cx="1450" cy="834" r="7"/><circle cx="1496" cy="805" r="9"/><circle cx="1542" cy="776" r="7"/><circle cx="1542" cy="834" r="7"/></g>
 
-  <text x="200" y="930" text-anchor="middle" class="stage">SSTA tensor DAG</text>
-  <text x="620" y="930" text-anchor="middle" class="stage">DP partitions</text>
-  <text x="979" y="930" text-anchor="middle" class="stage">Boundary windows</text>
-  <text x="1255" y="930" text-anchor="middle" class="stage">Whole graph</text>
-  <text x="1495" y="930" text-anchor="middle" class="stage">Faster SSTA</text>
-  <path d="M395 951V964H1387V951" fill="none" stroke="#282828" stroke-width="1.5"/>
-  <text x="891" y="1008" text-anchor="middle" class="italic">EqSat + extraction</text>
+  <use href="#clustered-dag" transform="translate(1135 618) scale(.56)" />
+  <path d="M 1135 649 C 1170 570 1305 570 1376 649" class="rule-flow" />
+  <path d="M 1392 649 H 1424" class="flow" />
+
+  <g class="edge"><path d="M 1450 620 L 1496 649 L 1542 620 M 1450 678 L 1496 649 L 1542 678" /></g>
+  <g class="node"><circle cx="1450" cy="620" r="7" /><circle cx="1450" cy="678" r="7" /><circle cx="1496" cy="649" r="9" /><circle cx="1542" cy="620" r="7" /><circle cx="1542" cy="678" r="7" /></g>
+
+  <text x="200" y="750" text-anchor="middle" class="stage">SSTA tensor DAG</text>
+  <text x="620" y="750" text-anchor="middle" class="stage">DP partitions</text>
+  <text x="979" y="750" text-anchor="middle" class="stage">Boundary windows</text>
+  <text x="1255" y="750" text-anchor="middle" class="stage">Whole graph</text>
+  <text x="1495" y="750" text-anchor="middle" class="stage">Faster SSTA</text>
+  <path d="M 395 768.529 V 780 H 1387 V 768.529" fill="none" stroke="#282828" stroke-width="1.5" />
+  <text x="891" y="816" text-anchor="middle" class="italic">EqSat + extraction</text>
 </svg>
