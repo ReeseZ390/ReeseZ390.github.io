@@ -72,7 +72,7 @@
         <article class="research-item" data-project-label="Quantum error correction" aria-labelledby="research-ihtc-title">
           <div class="item-meta"><span>Undergraduate thesis</span><span>Jan. – May 2026</span></div>
           <h3 id="research-ihtc-title">Faster neural decoding for quantum error correction</h3>
-          <p>Quantum error correction repeatedly measures a device to detect errors. AlphaQubit processes this measurement history round by round, making long sequences expensive to decode. Can we shorten the history while retaining the information that matters?</p>
+          <p>Quantum error correction repeatedly measures a device to detect errors. <a href="https://www.nature.com/articles/s41586-024-08148-8">AlphaQubit</a> uses a recurrent transformer neural network to process this measurement history one round at a time, so longer histories require more sequential computation. Can we shorten the history while retaining the information that matters?</p>
           <figure class="method-overview">
             <div class="diagram-tools"><span>↔ Swipe to explore</span></div>
             <div class="overview-scroll" role="region" aria-label="IHTC temporal compression overview; scroll horizontally on smaller screens" tabindex="0">
@@ -80,7 +80,7 @@
             </div>
             <figcaption>Illustrative local windows; compression varies by sample. <a href="assets/ihtc-overview.svg">View full-size diagram</a>.</figcaption>
           </figure>
-          <p>My main contribution is <strong>Importance-aware Heuristic Temporal Compression (IHTC)</strong>. It uses uncertainty, changes between rounds, and detection-event activity to decide where to retain detail and where to compress. Local weighted aggregation shortens the effective sequence without adding a student model. The broader thesis also explores adaptive training schedules and student–teacher cascades.</p>
+          <p>My main contribution is <strong>Importance-aware Heuristic Temporal Compression (IHTC)</strong>. It uses uncertainty, changes between rounds, and detection-event activity to decide where to retain detail and where to compress. Local weighted aggregation shortens the effective sequence without training a new model. The broader thesis also explores adaptive training schedules and student–teacher cascades.</p>
           <p class="research-outcome"><strong class="outcome-value">1.27×</strong> mean decoding throughput at code distance 7.</p>
           <div class="research-footer">
             <p class="advisor">Research Assistant · Fudan University · Advisor: Prof. You Zhou</p>
