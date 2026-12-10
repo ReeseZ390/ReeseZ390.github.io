@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc">
   <title id="title">Iterative rewrite discovery and partitioned equality saturation</title>
-  <desc id="desc">Panel A: the SSTA graph, existing rule set, and optimization knowledge guide LLM proposals of guarded LHS-equivalent-to-RHS rewrites. An open handbook represents human-defined guidance: constraints, search directions, and a prescribed discovery procedure. Proposals are validated and measured on the GPU; the resulting rules and previous-round results return to the next round. The handbook denotes guidance for the research workflow, not an implemented automatic direction-weighting library. Panel B: circuit inputs use the OpenTimer-derived Verilog parser in the SSTA-X front end before SSTA tensor-graph construction. DP favors sparse cuts: three internally dense regions here share only one dependency across each cut. Boundary windows span cuts, while a larger whole-graph view retains all three regions for selected global relations. Every search scope includes saturation and extraction. Graphs are conceptual, not measured circuit sizes.</desc>
+  <desc id="desc">Panel A: a tensor graph, existing rule set, and optimization knowledge guide LLM proposals of guarded LHS-equivalent-to-RHS rewrites. An open handbook represents human-defined guidance: constraints, search directions, and a prescribed discovery procedure. Proposals are validated and measured on the GPU; the resulting rules and previous-round results return to the next round. The handbook denotes guidance for the research workflow, not an implemented automatic direction-weighting library. Panel B illustrates a general workflow: neural-network graphs, FX graphs, and other intermediate representations enter through graph capture and domain front ends before tensor-DAG optimization. SSTA is the current case study. DP favors sparse cuts: three internally dense regions here share only one dependency across each cut. Boundary windows span cuts, while a larger whole-graph view retains all three regions for selected global relations. Every search scope includes saturation and extraction. Graphs are conceptual, not measured workload sizes.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#282828" stroke-width="1.35" /></marker>
     <marker id="red-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="m1 1 7 4-7 4" fill="none" stroke="#963d32" stroke-width="1.35" /></marker>
@@ -45,9 +45,10 @@
 
   <text x="48" y="52.785" class="letter">A</text>
   <text x="99" y="52" class="panel">LLM-guided rewrite discovery</text>
+  <text x="1552" y="52" text-anchor="end" class="small">Case study: SSTA</text>
 
 
-  <text x="55" y="139" class="context">SSTA graph</text>
+  <text x="55" y="139" class="context">Tensor graph</text>
   <text x="55" y="179" class="context">Existing rule set</text>
   <text x="55" y="219" class="context">Optimization knowledge</text>
   <path d="M 350 133.4 H 371 L 400 173.4 M 350 173.4 H 400 M 350 213.4 H 371 L 400 173.4" class="edge" />
@@ -110,19 +111,19 @@
   <path d="M 1255 535 V 571.6" class="rule-flow" />
 
 
-  <text x="55" y="570" class="stage">SSTA-X front end</text>
+  <text x="55" y="570" class="stage">Tensor graph inputs</text>
   <g fill="#fff" stroke="#282828" stroke-width="1.5" stroke-linejoin="round">
     <path d="M 55 586 H 86 L 99 592.933 V 629 H 55 Z" /><path d="M 86 586 V 592.933 H 99" fill="none" />
     <path d="M 107 586 H 138 L 151 592.933 V 629 H 107 Z" /><path d="M 138 586 V 592.933 H 151" fill="none" />
     <path d="M 159 586 H 190 L 203 592.933 V 629 H 159 Z" /><path d="M 190 586 V 592.933 H 203" fill="none" />
   </g>
-  <text x="77" y="618" text-anchor="middle" style="font-size:18px">.v</text>
-  <text x="129" y="618" text-anchor="middle" style="font-size:18px">.lib</text>
-  <text x="181" y="618" text-anchor="middle" style="font-size:17px">.spef</text>
+  <text x="77" y="618" text-anchor="middle" style="font-size:18px">NN</text>
+  <text x="129" y="618" text-anchor="middle" style="font-size:18px">FX</text>
+  <text x="181" y="618" text-anchor="middle" style="font-size:17px">IR</text>
   <path d="M 216 605 H 227 V 639 H 238" class="flow" />
   <use href="#clustered-dag" transform="translate(245 626) scale(.23)" />
-  <text x="55" y="674" class="stage red" style="font-size:30px">OpenTimer</text>
-  <text x="55" y="705" class="small">Verilog parser</text>
+  <text x="55" y="674" class="stage red" style="font-size:30px">Graph capture</text>
+  <text x="55" y="705" class="small">Domain front ends</text>
   <path d="M 355 639 H 370 V 649 H 391" class="flow" />
 
 
@@ -144,11 +145,11 @@
   <g class="edge"><path d="M 1450 620 L 1496 649 L 1542 620 M 1450 678 L 1496 649 L 1542 678" /></g>
   <g class="node"><circle cx="1450" cy="620" r="7" /><circle cx="1450" cy="678" r="7" /><circle cx="1496" cy="649" r="9" /><circle cx="1542" cy="620" r="7" /><circle cx="1542" cy="678" r="7" /></g>
 
-  <text x="200" y="750" text-anchor="middle" class="stage">SSTA tensor DAG</text>
+  <text x="200" y="750" text-anchor="middle" class="stage">Tensor DAG</text>
   <text x="620" y="750" text-anchor="middle" class="stage">DP partitions</text>
   <text x="979" y="750" text-anchor="middle" class="stage">Boundary windows</text>
   <text x="1255" y="750" text-anchor="middle" class="stage">Whole graph</text>
-  <text x="1495" y="750" text-anchor="middle" class="stage">Faster SSTA</text>
+  <text x="1495" y="750" text-anchor="middle" class="stage">Optimized DAG</text>
   <path d="M 395 768.529 V 780 H 1387 V 768.529" fill="none" stroke="#282828" stroke-width="1.5" />
   <text x="891" y="816" text-anchor="middle" class="italic">EqSat + extraction</text>
 </svg>
